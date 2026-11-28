@@ -1,13 +1,15 @@
 # Workout-Tracker
 
 ## Project Goal
-A Java command-line tool for logging swim, bike, run, and strength workouts in one place and viewing weekly stats. (Replace with your own 1.1 and 1.2 text.)
+A Java command-line tool for logging swim, bike, run, and strength workouts in one place and viewing weekly stats.
 
 ## MVP Scope
-- Log a workout (date, type, distance or duration) from the command line
-- Save workouts to a local file and load them back
-- Print weekly totals per discipline
-- Log strength workouts (exercise, sets, reps, weight)
+- Log swim, bike, run, and strength workouts from the command line.
+- Record workout dates, types, distances, and durations.
+- Track strength workouts by session duration.
+- Save workouts to a local CSV file and load them back.
+- Display weekly workout totals per discipline.
+- Validate user input and handle invalid or corrupted workout records.
 
 ## Future Plans
 - Training-load and trend tracking
@@ -18,7 +20,7 @@ A Java command-line tool for logging swim, bike, run, and strength workouts in o
 ## Tech Stack
 - Java 17+, command line
 - Java standard library (java.time, java.nio.file)
-- JSON file storage
+- CSV file storage
 - JUnit for testing
 
 ## System Diagram
