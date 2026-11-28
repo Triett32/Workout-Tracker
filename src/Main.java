@@ -71,7 +71,6 @@ public class Main {
 
 						if (!Double.isFinite(distance) || distance <= 0) {
 							System.out.println("Invalid Distance");
-							scanner.nextLine();
 							continue;
 						}
 					}
@@ -85,15 +84,16 @@ public class Main {
 					}
 
 					int duration = scanner.nextInt();
+					scanner.nextLine();
 
 					if (duration <= 0) {
 						System.out.println("Duration must be positive");
-						scanner.nextLine();
 						continue;
 					}					
 
-					storage.saveWorkout(new Workout(date, type, distance, duration));
-					System.out.println("Workout saved");
+					if (storage.saveWorkout(new Workout(date, type, distance, duration))) {
+						System.out.println("Workout saved");
+					}
 				}
 
 				case 2 -> {
