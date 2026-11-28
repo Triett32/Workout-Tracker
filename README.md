@@ -14,7 +14,7 @@ A Java command-line tool for logging swim, bike, run, and strength workouts in o
 ## Future Plans
 - Training-load and trend tracking
 - Edit or delete past workouts
-- Personal records
+- Track all-time longest distances and durations for running, swimming, biking, and longest session duration for strength
 - Charts of progress
 
 ## Tech Stack
