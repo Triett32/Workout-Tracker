@@ -1,5 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 
 public class Main {
 	public static void main(String[] args) {
@@ -11,7 +13,7 @@ public class Main {
 
 		Scanner scanner = new Scanner(System.in);
 
-		int choice;
+		int choice = 0;
 		
 		do {
 
@@ -21,22 +23,74 @@ public class Main {
 			System.out.println("4. Exit");
 
 			System.out.print("Enter your choice: ");
+			
+			if (!scanner.hasNextInt()) {
+				System.out.println("Invalid menu choice. Please enter a number 1-4.");
+				scanner.nextLine();
+				continue;
+			}
+
 			choice = scanner.nextInt();
 			scanner.nextLine();
 
 			switch (choice) {
 				case 1 -> {
-					System.out.print("Date (####-##-##): ");
+					System.out.print("Date (YYYY-MM-DD): ");
 					String date = scanner.nextLine();
 
-					System.out.print("Workout type: ");
-					String type = scanner.nextLine();
+					try {
+						LocalDate.parse(date);
+					} catch (DateTimeParseException e) {
+						System.out.println("Invalid date. Please use YYYY-MM-DD");
+						continue;
+					}
 
-					System.out.print("Distance (miles): ");
-					double distance = scanner.nextDouble();
+					System.out.print("Workout type (Run/Bike/Swim/Strength): ");
+					String type = scanner.nextLine();
+					type = type.trim();
+
+					if (!(type.equalsIgnoreCase("Run") || type.equalsIgnoreCase("Swim") || type.equalsIgnoreCase("Bike") || type.equalsIgnoreCase("Strength"))) {
+						System.out.println("Invalid workout type");
+						continue;
+					}
+
+					double distance = 0.0;
+
+					if (!type.equalsIgnoreCase("Strength")) {
+
+						System.out.print("Distance (miles): ");
+
+						if (!scanner.hasNextDouble()) {
+							System.out.println("Invalid distance");
+							scanner.nextLine();
+							continue;
+						}
+
+						distance = scanner.nextDouble();
+						scanner.nextLine();
+
+						if (!Double.isFinite(distance) || distance <= 0) {
+							System.out.println("Invalid Distance");
+							scanner.nextLine();
+							continue;
+						}
+					}
 
 					System.out.print("Duration (minutes): ");
+
+					if (!scanner.hasNextInt()) {
+						System.out.println("Invalid duration");
+						scanner.nextLine();
+						continue;
+					}
+
 					int duration = scanner.nextInt();
+
+					if (duration <= 0) {
+						System.out.println("Duration must be positive");
+						scanner.nextLine();
+						continue;
+					}					
 
 					storage.saveWorkout(new Workout(date, type, distance, duration));
 					System.out.println("Workout saved");
