@@ -20,12 +20,13 @@ public class Main {
 			System.out.println("1. Log a workout");
 			System.out.println("2. View all workouts");
 			System.out.println("3. View weekly statistics");
-			System.out.println("4. Exit");
+			System.out.println("4. View personal records");
+			System.out.println("5. Exit");
 
 			System.out.print("Enter your choice: ");
 			
 			if (!scanner.hasNextInt()) {
-				System.out.println("Invalid menu choice. Please enter a number 1-4.");
+				System.out.println("Invalid menu choice. Please enter a number 1-5.");
 				scanner.nextLine();
 				continue;
 			}
@@ -114,11 +115,16 @@ public class Main {
 					stats.displayWeeklyStats(workouts);
 				}
 
-				case 4 -> System.out.println("Exiting...");
+				case 4 -> {
+					ArrayList<Workout> workouts = storage.loadWorkouts();
+					stats.displayPersonalRecords(workouts);
+				}
+
+				case 5 -> System.out.println("Exiting...");
 
 				default -> System.out.println("Not a choice");
 			}
-		} while (choice != 4);
+		} while (choice != 5);
 
 		scanner.close();
 	}
