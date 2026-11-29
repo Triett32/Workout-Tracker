@@ -1,3 +1,4 @@
 out/
 *.class
 workouts.csv
+.DS_Store
